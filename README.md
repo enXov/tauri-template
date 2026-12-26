@@ -7,7 +7,7 @@ A modern, batteries-included template for building **Android, macOS (14+), Linux
 | Layer                       | Technology                                                                                                          |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | **Runtime**                 | Rust (Edition 2024, Rust 1.85+) + Tauri v2                                                                          |
-| **Target Platforms**        | Android (`apk`), macOS 14+ (`dmg`), Linux (`deb`, `rpm`, `AppImage`), Windows (`exe` via NSIS)                      |
+| **Target Platforms**        | Android (`apk`), macOS 14+ (`dmg`), Linux (`deb`, `rpm`, `AppImage`, `pacman`), Windows (`exe` via NSIS)            |
 | **Package Manager**         | pnpm                                                                                                                |
 | **Build Tool**              | Vite                                                                                                                |
 | **Frontend**                | TypeScript + SolidJS 2.0                                                                                            |
@@ -27,7 +27,7 @@ A modern, batteries-included template for building **Android, macOS (14+), Linux
 Run the rename script to update the display name, reverse-DNS bundle identifier, package slug, and Rust library name across all config and locale files:
 
 ```bash
-./scripts/rename.sh "Super Notes" com.yourname.supernotes
+pnpm rename "Super Notes" com.yourname.supernotes
 pnpm install
 ```
 
@@ -38,9 +38,9 @@ pnpm install
 pnpm tauri dev
 
 # Build installers for the current OS:
-#   Linux   → .deb, .rpm, .AppImage (src-tauri/tauri.linux.conf.json)
-#   macOS   → .dmg                  (src-tauri/tauri.macos.conf.json)
-#   Windows → .exe (NSIS)           (src-tauri/tauri.windows.conf.json)
+#   Linux   → .deb, .rpm, .AppImage, pacman (src-tauri/tauri.linux.conf.json)
+#   macOS   → .dmg                          (src-tauri/tauri.macos.conf.json)
+#   Windows → .exe (NSIS)                   (src-tauri/tauri.windows.conf.json)
 pnpm tauri build
 ```
 
@@ -70,6 +70,7 @@ pnpm android:apk
 | `pnpm lint:fix`    | Auto-fix Biome formatting and lint issues                                                       |
 | `pnpm test`        | Run Vitest unit tests (`src/**/*.test.{ts,tsx}`)                                                |
 | `pnpm test:ui`     | Run headless Chrome/Edge Android + Desktop UI, SolidJS 2.0 reactivity, and memory smoke checks  |
+| `pnpm rename`      | Rename display name, bundle ID, package slug, and Rust lib name across all platforms            |
 | `pnpm check`       | Run all frontend, UI smoke, bundle-size, and Rust checks (`--skip-ui` skips the browser gate)   |
 | `pnpm android:apk` | Build an Android release `.apk`                                                                 |
 | `pnpm tauri <cmd>` | Run Tauri CLI commands (`dev`, `build`, `icon`, `android`, etc.)                                |

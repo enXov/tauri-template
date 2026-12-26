@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "node scripts/ui-smoke.mjs",
+    "rename": "node scripts/rename.mjs",
     "check": "node scripts/check.mjs",
     "lint": "biome check ./src",
     "lint:fix": "biome check --write ./src",

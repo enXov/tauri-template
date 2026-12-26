@@ -9,7 +9,7 @@ This repository is a **Rust + Tauri v2 + SolidJS 2.0 + TypeScript + UnoCSS (`pre
   - `frontend-design` — Cross-platform responsive UI design workflow for Android, macOS, Linux, and Windows.
   - `release-audit` — Pre-release code, reactivity, i18n, performance, memory, and Rust audit workflow.
 - **Utility scripts:**
-  - `scripts/rename.sh` — Rename the app display name, bundle identifier, package slug, and Rust lib name across all config files.
+  - `scripts/rename.mjs` (`pnpm rename`) — Cross-platform renamer for display name, bundle identifier, package slug, and Rust lib name across all config files.
   - `scripts/ui-smoke.mjs` (`pnpm test:ui`) — Headless Chrome/Edge runtime, SolidJS 2.0 reactivity, Android/Desktop layout, theme, i18n, and memory smoke checks.
   - `scripts/check.mjs` (`pnpm check`) — Full cross-platform verification suite (frontend + UI smoke + bundle size + Rust `fmt`, `clippy`, `test`).
 

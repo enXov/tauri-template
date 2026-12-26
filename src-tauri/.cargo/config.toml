@@ -1,0 +1,27 @@
+# ─── Cargo per-target configuration ──────────────────────────────────────────
+# Read by `cargo` automatically when building inside `src-tauri/`.
+#
+# Portable target-cpu baselines (safe across real user hardware):
+#   - `aarch64-apple-darwin`: every Apple Silicon Mac is M1 or newer, so
+#     `target-cpu=apple-m1` safely enables NEON, FP16, AES, and LSE atomics.
+#   - `x86_64-unknown-linux-gnu` / `x86_64-pc-windows-msvc`: `x86-64-v2`
+#     enables SSE4.2, POPCNT, and SSSE3 (supported by virtually every x86_64
+#     CPU shipped since ~2009). Deliberately avoids `x86-64-v3` (AVX2) or
+#     `native` so distributed binaries remain portable across older CPUs.
+#
+# Why ARM64 Android/Linux/Windows are NOT pinned here:
+#   - `aarch64-linux-android` (as well as `aarch64-unknown-linux-gnu` and
+#     `aarch64-pc-windows-msvc`) already inherit Rust's default `aarch64`
+#     baseline, which includes mandatory ARMv8-A NEON and FP instructions.
+#   - Pinning a newer ARM microarchitecture (e.g. `armv8.2-a` / `cortex-a76`)
+#     risks `SIGILL` crashes on older or budget Android devices and diverse
+#     ARM64 hardware, so the default portable baseline is kept intentionally.
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "target-cpu=apple-m1"]
+
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=x86-64-v2"]
+
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-cpu=x86-64-v2"]

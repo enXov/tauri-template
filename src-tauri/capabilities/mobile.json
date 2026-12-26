@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "mobile",
+  "description": "Android mobile capabilities",
+  "windows": ["main"],
+  "platforms": ["android"],
+  "permissions": ["haptics:default"]
+}

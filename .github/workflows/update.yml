@@ -1,0 +1,73 @@
+# ─── Weekly dependency update ────────────────────────────────────────────────
+# Runs .github/scripts/update.sh (`pnpm update --latest`, `cargo upgrade
+# --incompatible`, `cargo update`), then verifies frontend lint, unit tests,
+# and typechecked build, plus Rust `cargo fmt --check`, `cargo clippy -D
+# warnings`, and `cargo test`.
+#   - All checks pass → changes are committed straight to the default branch.
+#   - Any check fails → the run fails (GitHub notifies you), nothing is committed.
+#
+# Runs on ubuntu-latest with no cache/artifacts to keep Actions usage low.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Update dependencies
+
+on:
+  schedule:
+    - cron: "49 6 * * 1" # Mondays 06:49 UTC
+  workflow_dispatch: # "Run workflow" button — refresh on demand
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-deps
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # Tauri's Linux build deps — needed because clippy/tests compile the full
+      # tauri/wry/webkit2gtk dependency tree.
+      - name: Install Tauri system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: latest
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Install cargo-edit (for cargo upgrade)
+        run: cargo install cargo-edit --locked
+
+      - name: Update dependencies and verify
+        run: ./.github/scripts/update.sh
+
+      - name: Commit changes
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Already up to date — nothing to commit."
+            exit 0
+          fi
+          git status --short
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json pnpm-lock.yaml src-tauri/Cargo.toml src-tauri/Cargo.lock
+          git commit -m "chore(deps): weekly dependency update"
+          BRANCH=$(git branch --show-current)
+          git pull --rebase origin "$BRANCH"
+          git push origin "$BRANCH"

@@ -1,0 +1,48 @@
+{
+  "name": "my-tauri-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A cross-platform Tauri v2 app built with SolidJS, TypeScript, and UnoCSS",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "android:apk": "tauri android build --apk",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "node scripts/ui-smoke.mjs",
+    "check": "node scripts/check.mjs",
+    "lint": "biome check ./src",
+    "lint:fix": "biome check --write ./src",
+    "format": "biome format --write ./src"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@formkit/auto-animate": "^0.11.0",
+    "@solid-primitives/i18n": "^3.0.1",
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.5",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-haptics": "^2.4.2",
+    "@tauri-apps/plugin-opener": "^2.7.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "solid-js": "^2.0.5",
+    "unocss-merge": "^0.10.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@iconify-json/lucide": "^1.2.166",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@tauri-apps/cli": "^2.13.1",
+    "puppeteer-core": "^26.1.0",
+    "typescript": "~7.0.2",
+    "unocss": "^66.14.0",
+    "vite": "^8.4.2",
+    "vite-plugin-checker": "^1.1.0",
+    "vitest": "^5.1.2"
+  }
+}

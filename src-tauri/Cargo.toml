@@ -1,0 +1,57 @@
+[package]
+name = "my-tauri-app"
+version = "1.0.0"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "my_tauri_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_os = "android")'.dependencies]
+tauri-plugin-haptics = "2"
+
+# Release profile optimized for runtime performance.
+# Per-target CPU baselines live in `src-tauri/.cargo/config.toml`.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+panic = "abort"
+strip = "symbols"
+debug = 0
+
+# Crate-level compiler and Clippy lints.
+# Test targets allow `.unwrap()` and `println!()` via `src-tauri/clippy.toml`.
+[lints.rust]
+unsafe_code = "deny"
+unused_imports = "warn"
+
+[lints.clippy]
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+todo = "deny"
+unwrap_used = "warn"
+unreachable = "warn"
+needless_pass_by_value = "warn"
+clone_on_ref_ptr = "warn"
+explicit_counter_loop = "warn"
+manual_strip = "warn"
+string_lit_as_bytes = "warn"
+single_match_else = "warn"
